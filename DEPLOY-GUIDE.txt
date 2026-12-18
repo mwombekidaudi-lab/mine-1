@@ -1,0 +1,115 @@
+=============================================
+ PUT YOUR SHOP ONLINE - learner guide
+ (Option C: permanent web address, any device)
+=============================================
+
+We'll use Railway (railway.com) - the easiest
+host that keeps your data safe. Cost: about
+$5/month (Hobby plan, card required). Your app
+is tiny, so $5 is normally all you pay.
+
+Alternative: Render.com "Starter" $7/mo + disk.
+Avoid Render's FREE tier for this: it sleeps and
+has no persistent disk, so sales would vanish.
+
+WHAT YOU NEED
+  - the minimo-market folder (from the zip)
+  - a free GitHub account (github.com)
+  - a Railway account (railway.com)
+  - a strong password for your shop
+    (mix letters + numbers, 10+ characters)
+
+---------------------------------------------
+PART 1 - PUT THE CODE ON GITHUB
+---------------------------------------------
+1. Go to github.com, sign up / log in.
+2. Click the "+" (top right) -> "New repository".
+3. Name: minimo-market
+   Choose "Private". Click "Create repository".
+4. On the next page click the link
+   "uploading an existing file".
+5. Open your minimo-market folder on your PC.
+   Select everything INSIDE it EXCEPT the "data"
+   folder (server.js, package.json, public,
+   README.md, START-HERE.txt, DEPLOY-GUIDE.txt,
+   smoke-test.mjs). Drag them onto the GitHub page.
+   (Do NOT upload "data" - that's your local
+   sales history, it stays on your PC.)
+6. Click "Commit changes". Your code is on GitHub.
+
+---------------------------------------------
+PART 2 - CREATE THE RAILWAY PROJECT
+---------------------------------------------
+7. Go to railway.com -> "Login with GitHub".
+   Agree to connect your GitHub.
+8. If asked to pick a plan, choose Hobby ($5/mo)
+   and add your card. (New accounts sometimes get
+   trial credit first - fine either way.)
+9. Click "New Project" -> "Deploy from GitHub repo"
+   -> pick "minimo-market".
+   (If it's not listed, click "Configure GitHub
+   App" and give access to the repo.)
+10. Railway builds it automatically - it sees
+    package.json and runs "npm start". Wait for
+    the deploy to show "Success" / green.
+
+---------------------------------------------
+PART 3 - ADD A DISK SO SALES ARE NEVER LOST
+---------------------------------------------
+11. In your project, click the service (the box
+    named minimo-market).
+12. Find "Volume" (right-click the service or
+    use the "+" / Add menu -> Volume).
+    Mount path:  /data
+    Size: smallest offered is plenty.
+13. Open the "Variables" tab and add TWO:
+
+      SHOP_PASSWORD = your-strong-password
+      DATA_DIR      = /data
+
+    (PORT is set by Railway automatically -
+    don't add it yourself.)
+14. Click "Deploy" / apply the changes if asked.
+
+---------------------------------------------
+PART 4 - GET YOUR WEB ADDRESS
+---------------------------------------------
+15. Service -> "Settings" -> "Networking" ->
+    "Generate Domain".
+16. You get an address like:
+      https://minimo-market-production-xxxx.up.railway.app
+    That's your shop's home on the internet!
+
+---------------------------------------------
+PART 5 - USE IT FROM ANYWHERE
+---------------------------------------------
+17. On ANY device (your phone on mobile data, a
+    laptop in another city): open that address.
+18. You'll see the padlock screen. Type your
+    SHOP_PASSWORD -> "Unlock shop".
+19. Ring up sales as usual. Everything saves to
+    the disk automatically. Bookmark the address
+    on each device. Share the password only with
+    people you trust (e.g. your cashier).
+    Settings -> "Log out" when using a shared
+    device.
+
+---------------------------------------------
+GOOD TO KNOW
+---------------------------------------------
+* The online shop starts FRESH with demo data.
+  Your PC copy and the online copy are two
+  separate shops - they do not sync. Pick the
+  online one as your real shop from day one.
+  (Want your PC data moved online? Ask for an
+  import feature.)
+* Update the app later: change the files on
+  GitHub (pencil icon -> Commit). Railway
+  redeploys automatically.
+* Wrong password 5 times = 10 minute cooldown.
+  That's the app protecting you from guessers.
+* If the deploy fails, open the "Deploy Logs"
+  and copy the error - then ask for help.
+* Costs: Railway Hobby $5/mo includes $5 of
+  usage; this tiny app usually stays within it.
+  Check railway.com/pricing for current rates.

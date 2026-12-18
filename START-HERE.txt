@@ -1,0 +1,118 @@
+=============================================
+ MINIMO MARKET - START HERE (beginner guide)
+=============================================
+
+You need two things: Node.js (free) and the
+minimo-market folder. Follow the parts in order.
+Nothing here needs "Run as administrator".
+
+---------------------------------------------
+PART 1 - INSTALL NODE.JS  (only once)
+---------------------------------------------
+1. Open your Downloads folder. Find the file you
+   downloaded, named like:  node-v22.12.0-x64.msi
+2. Double-click it.
+3. Click: Next -> tick "I accept" -> Next -> Next
+   -> Next -> Install.
+4. If Windows asks "Do you want to allow this app
+   to make changes?" click Yes.
+5. Click Finish. Done - Node is installed.
+
+---------------------------------------------
+PART 2 - CHECK IT WORKED
+---------------------------------------------
+6. Press the Windows key on your keyboard.
+   Type:  cmd
+   Press Enter. A black window opens (the terminal).
+7. Type this and press Enter:
+
+       node --version
+
+   GOOD: you see a number like  v22.12.0
+   BAD:  "not recognized" -> restart your computer,
+         then try step 6-7 again.
+
+---------------------------------------------
+PART 3 - UNZIP THE SHOP
+---------------------------------------------
+8. Find minimo-market.zip (downloaded from the chat).
+9. Right-click it -> "Extract All..." -> Extract.
+10. Open the extracted folder. IMPORTANT: keep
+    opening folders until you can SEE the file
+    named  server.js  (you may need to open a
+    second "minimo-market" folder inside the first).
+    You should see: server.js, README.md, public,
+    smoke-test.mjs.
+
+---------------------------------------------
+PART 4 - START YOUR SHOP
+---------------------------------------------
+11. In that folder window, click the address bar
+    at the top (where the folder path is shown).
+    Delete what's there, type:  cmd
+    Press Enter. A black window opens, already
+    pointing at your shop folder.
+12. Type this and press Enter:
+
+        node server.js
+
+    GOOD: it prints
+    "Minimo Market POS running at http://0.0.0.0:4173"
+13. If a Windows Firewall popup appears, tick
+    "Private networks" and click "Allow access".
+
+    LEAVE THIS BLACK WINDOW OPEN. It IS your shop.
+    Minimizing is fine. Closing it stops the shop.
+
+---------------------------------------------
+PART 5 - OPEN AND USE THE SHOP
+---------------------------------------------
+14. Open your browser (Chrome / Edge / Firefox).
+15. In the address bar type:
+
+        localhost:4173
+
+    Press Enter. Your shop appears!
+16. Try your first sale:
+    - click "Apple" twice
+    - payment is on Cash -> click "Exact"
+    - click the green "Charge" button
+    - a receipt pops up. You just made a sale!
+
+---------------------------------------------
+PART 6 - STOPPING AND STARTING AGAIN
+---------------------------------------------
+- To stop: click the black window, press Ctrl+C
+  (or just close it). All products and sales are
+  saved automatically in the "data" folder.
+- Next time (tomorrow, next week...):
+    1) open the shop folder (the one with server.js)
+    2) address bar -> type cmd -> Enter
+    3) type: node server.js
+    4) browser -> localhost:4173
+  Everything is exactly as you left it.
+
+---------------------------------------------
+IF SOMETHING GOES WRONG
+---------------------------------------------
+* "node is not recognized"
+    Restart the computer and try again. Still bad?
+    Re-run the Node installer, keep all defaults.
+
+* Browser says "can't reach this page"
+    The black window must be open and showing
+    "running at ...4173". Start it again (Part 4).
+
+* "EADDRINUSE" or "address already in use"
+    The shop is already running in another window.
+    Just open localhost:4173 in the browser.
+
+* "Cannot find module ... server.js"
+    You opened cmd in the wrong folder. Redo
+    step 11 in the folder where server.js is visible.
+
+* Golden rules:
+    - black window open = shop on
+    - no internet needed, it all runs on your PC
+    - don't move/delete the "data" folder - that's
+      your products and sales history
